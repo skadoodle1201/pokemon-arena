@@ -1,0 +1,24 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background:
+    radial-gradient(ellipse at 50% -10%, #3b3f8f 0%, transparent 60%),
+    linear-gradient(#1b1f3b, #0f1124);
+  background-attachment: fixed;
+  color: #f4f6ff;
+}
+
+button {
+  font-family: inherit;
+}

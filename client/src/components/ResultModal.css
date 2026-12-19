@@ -1,0 +1,45 @@
+.result-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(10, 12, 30, 0.8);
+  backdrop-filter: blur(3px);
+}
+
+.result-modal {
+  width: min(100%, 440px);
+  padding: 28px 24px;
+  text-align: center;
+  color: #1b1f3b;
+  background: #f8f4e3;
+  border: 5px solid #1b1f3b;
+  border-radius: 16px;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.5);
+  animation: result-in 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.result-modal h2 {
+  margin: 0 0 14px;
+  font: 1.1rem/1.6 "Press Start 2P", monospace;
+}
+.result-modal p { margin: 0 0 20px; line-height: 1.5; }
+.result-win h2 { color: #1f9d4a; }
+.result-lose h2 { color: #d33a3a; }
+
+.result-modal button {
+  padding: 12px 20px;
+  font: 0.7rem "Press Start 2P", monospace;
+  color: #1b1f3b;
+  background: #ffcb05;
+  border: 3px solid #1b1f3b;
+  border-radius: 8px;
+  box-shadow: 0 4px 0 #1b1f3b;
+  cursor: pointer;
+}
+.result-modal button:active { transform: translateY(3px); box-shadow: none; }
+
+@keyframes result-in {
+  from { transform: scale(0.7); opacity: 0; }
+}
