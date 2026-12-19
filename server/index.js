@@ -1,3 +1,4 @@
+import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import { Server } from "socket.io";
@@ -7,7 +8,13 @@ import { attackPokemon, createMatch, setActivePokemon } from "./battle.js";
 
 const app = express();
 
-app.use(cors()); //allows all the origins by default
+// CORS_ORIGIN: comma-separated list of allowed origins, e.g.
+// "http://localhost:5173,https://arena.example.com". Unset/"*" allows all.
+const corsOrigin = process.env.CORS_ORIGIN
+  ? process.env.CORS_ORIGIN.split(",").map((o) => o.trim())
+  : "*";
+
+app.use(cors({ origin: corsOrigin }));
 
 app.use(express.json());
 
@@ -30,7 +37,7 @@ app.get("/play", async (req, res) => {
 const httpServer = createServer(app);
 const io = new Server(httpServer, {
   cors: {
-    origin: "*", // Replace with your client's URL
+    origin: corsOrigin,
     methods: ["GET", "POST"],
   },
   // Heartbeat: server pings every 10s; if the client doesn't pong within 5s
